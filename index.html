@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Práctica 2 - Carrusel de Imágenes</title>
+    <style>
+        /* Estilos del cuerpo y la página general */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Caja de presentación inicial */
+        .presentacion {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            border-top: 5px solid #2c3e50;
+        }
+        .presentacion h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 28px;
+        }
+        .presentacion p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Estilos principales del carrusel */
+        .carrusel-contenedor {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            overflow: hidden; /* Oculta las imágenes que están fuera del contenedor */
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background-color: #000;
+        }
+
+        /* Flexbox para colocar las imágenes en fila horizontal */
+        .carrusel-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out; /* Animación suave al deslizar */
+            height: 450px; 
+        }
+
+        .carrusel-slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta la imagen sin deformarla */
+            flex-shrink: 0; /* Evita que las imágenes se encojan */
+        }
+        
+        /* Estilos de los botones de flecha */
+        .boton-carrusel {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+        
+        .boton-carrusel:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        /* Posicionamiento individual de botones */
+        .boton-prev {
+            left: 15px;
+        }
+        .boton-next {
+            right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sección de Presentación Académica -->
+    <div class="presentacion">
+        <h1>Práctica 2: Carrusel de Imágenes</h1>
+        <p><strong>Estudiante:</strong> Robinson Bonilla</p>
+        <p><strong>Objetivo:</strong> Desarrollar habilidades de programación y resolución de problemas mediante la aplicación de conceptos fundamentales de HTML, CSS y Javascript en un solo documento.</p>
+    </div>
+
+    <!-- Contenedor del Carrusel -->
+    <div class="carrusel-contenedor">
+        
+        <!-- Pista deslizante con imágenes -->
+        <div class="carrusel-slides" id="pista-slides">
+            <!-- Imágenes generadas automáticamente para pruebas -->
+            <img src="https://picsum.photos/id/1015/800/450" alt="Paisaje de río y montañas">
+            <img src="https://picsum.photos/id/1036/800/450" alt="Paisaje de nieve">
+            <img src="https://picsum.photos/id/1043/800/450" alt="Paisaje de bosque">
+            <img src="https://picsum.photos/id/1044/800/450" alt="Paisaje de valle">
+        </div>
+        
+        <!-- Botones de control -->
+        <!-- Se llama a la función moverCarrusel y se le pasa -1 para retroceder o 1 para avanzar -->
+        <button class="boton-carrusel boton-prev" onclick="moverCarrusel(-1)">&#10094;</button>
+        <button class="boton-carrusel boton-next" onclick="moverCarrusel(1)">&#10095;</button>
+        
+    </div>
+
+    <!-- Lógica de JavaScript -->
+    <script>
+        // Variables para controlar el estado del carrusel
+        let indiceActual = 0; 
+        const pistaSlides = document.getElementById('pista-slides');
+        const imagenes = pistaSlides.getElementsByTagName('img');
+        const totalImagenes = imagenes.length;
+
+        // Función que recibe la dirección (-1 o 1)
+        function moverCarrusel(direccion) {
+            // Actualizamos el índice sumando o restando
+            indiceActual += direccion;
+
+            // Validaciones para hacer el carrusel infinito (bucle)
+            if (indiceActual >= totalImagenes) {
+                indiceActual = 0; // Si llegamos al final, volvemos a la primera imagen (índice 0)
+            } else if (indiceActual < 0) {
+                indiceActual = totalImagenes - 1; // Si retrocedemos en la primera, vamos a la última
+            }
+
+            // Calculamos cuánto porcentaje debe desplazarse la pista en el eje X
+            // Cada imagen ocupa el 100% de la vista del contenedor
+            const desplazamiento = -indiceActual * 100;
+            
+            // Aplicamos la transformación CSS dinámica
+            pistaSlides.style.transform = `translateX(${desplazamiento}%)`;
+        }
+    </script>
+
+</body>
+</html>
